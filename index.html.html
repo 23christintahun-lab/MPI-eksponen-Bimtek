@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Pembelajaran Pendidikan Pancasila Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans untuk nuansa ceria namun mudah dibaca anak SD -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f9ff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Animasi Karakter Guru Berbicara */
+        @keyframes floatTeacher {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes talkingMouth {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1.2); }
+        }
+        @keyframes handGesture {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-12deg); }
+        }
+        .teacher-idle {
+            animation: floatTeacher 3.5s ease-in-out infinite;
+        }
+        .teacher-talking .mouth {
+            animation: talkingMouth 0.25s infinite alternate;
+            transform-origin: center;
+        }
+        .teacher-talking .hand-right {
+            animation: handGesture 1.2s ease-in-out infinite;
+            transform-origin: 135px 155px;
+        }
+
+        /* Animasi Elemen Visual */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.6)); }
+            50% { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.95)); }
+        }
+        .glow-gold {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Kustom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e0f2fe; }
+        ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-sky-100 via-amber-50 to-rose-100 text-slate-800">
+
+    <!-- Header / Top Bar -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm border-b-4 border-amber-400 px-4 py-3 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">Pendidikan Pancasila • Kelas 4 SD (Fase B)</span>
+                    <h1 class="text-lg md:text-xl font-bold text-slate-800 leading-tight">Pancasila & Nilai-Nilai yang Terkandung di Dalamnya</h1>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button id="toggleVoiceBtn" onclick="toggleVoice()" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition shadow-sm border border-emerald-300">
+                    <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+                    <span id="voiceText">Suara Guru: AKTIF</span>
+                </button>
+                <button onclick="openInfoModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold bg-sky-100 text-sky-700 hover:bg-sky-200 transition shadow-sm border border-sky-300">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden sm:inline">Perangkat Ajar (CP & TP)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Video Stage Container -->
+    <main class="flex-grow flex items-center justify-center p-3 md:p-6">
+        <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white ring-4 ring-sky-200/70 flex flex-col">
+            
+            <!-- Layar Video Utama (16:9 Aspect Ratio pada desktop, fleksibel di mobile) -->
+            <div id="videoStage" class="relative w-full min-h-[480px] md:min-h-[520px] transition-colors duration-700 bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex flex-col md:flex-row overflow-hidden">
+                
+                <!-- Dekorasi Latar Belakang Animatif -->
+                <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+                    <div class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-white blur-2xl"></div>
+                    <div class="absolute top-1/2 right-10 w-64 h-64 rounded-full bg-yellow-300 blur-3xl"></div>
+                    <div class="absolute -bottom-12 left-1/3 w-56 h-56 rounded-full bg-pink-300 blur-2xl"></div>
+                </div>
+
+                <!-- Kolom Kiri: Karakter Guru Presenter (Selalu Tampil Menjelaskan) -->
+                <div class="w-full md:w-1/3 flex flex-col items-center justify-end pt-4 px-4 relative z-10 bg-gradient-to-t from-black/20 to-transparent md:bg-none">
+                    <!-- Badge Nama Guru -->
+                    <div class="mb-2 bg-white/95 backdrop-blur px-3 py-1 rounded-full shadow-md border-2 border-amber-400 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-ping"></span>
+                        <span class="text-xs font-extrabold text-slate-800">Ibu Guru Pancasila</span>
+                    </div>
+
+                    <!-- Ilustrasi SVG Guru Profesional Berseragam PGRI / Batik Guru -->
+                    <div id="teacherAvatar" class="w-44 h-52 md:w-56 md:h-64 teacher-idle relative flex items-end justify-center">
+                        <svg viewBox="0 0 200 240" class="w-full h-full drop-shadow-xl">
+                            <!-- Rambut Belakang -->
+                            <path d="M55 75 C45 120, 48 165, 62 185 L138 185 C152 165, 155 120, 145 75 Z" fill="#1e293b"/>
+                            <!-- Badan / Seragam Batik Guru PGRI -->
+                            <path d="M45 240 L55 155 C60 142, 75 138, 100 138 C125 138, 140 142, 145 155 L155 240 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                            <!-- Motif Batik Hitam Putih khas PGRI -->
+                            <path d="M55 165 Q75 155 95 165 T135 165 M52 185 Q75 175 95 185 T142 185 M50 205 Q75 195 95 205 T146 205" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="75" cy="175" r="3" fill="#0f172a"/>
+                            <circle cx="125" cy="175" r="3" fill="#0f172a"/>
+                            <circle cx="100" cy="195" r="3.5" fill="#0f172a"/>
+                            <!-- Kerah Seragam -->
+                            <polygon points="82,138 100,162 100,138" fill="#1e293b"/>
+                            <polygon points="118,138 100,162 100,138" fill="#1e293b"/>
+                            <!-- Pin Korpri / Guru di Dada -->
+                            <circle cx="122" cy="162" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+                            
+                            <!-- Leher -->
+                            <rect x="88" y="115" width="24" height="28" rx="8" fill="#fed7aa"/>
+                            <!-- Wajah -->
+                            <ellipse cx="100" cy="88" rx="34" ry="40" fill="#ffedd5"/>
+                            <!-- Pipi Merona -->
+                            <ellipse cx="78" cy="96" rx="6" ry="3.5" fill="#fda4af" opacity="0.6"/>
+                            <ellipse cx="122" cy="96" rx="6" ry="3.5" fill="#fda4af" opacity="0.6"/>
+                            <!-- Mata -->
+                            <circle cx="86" cy="84" r="4" fill="#1e293b"/>
+                            <circle cx="114" cy="84" r="4" fill="#1e293b"/>
+                            <circle cx="87.5" cy="82.5" r="1.5" fill="#ffffff"/>
+                            <circle cx="115.5" cy="82.5" r="1.5" fill="#ffffff"/>
+                            <!-- Alis -->
+                            <path d="M78 76 Q86 73 93 76" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M107 76 Q114 73 122 76" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Hidung -->
+                            <path d="M100 86 L97 96 L102 97" fill="none" stroke="#fdba74" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Mulut (Animasi Berbicara) -->
+                            <ellipse class="mouth" cx="100" cy="108" rx="8" ry="5" fill="#e11d48"/>
+                            <!-- Poni & Rambut Depan -->
+                            <path d="M64 82 C64 45, 136 45, 136 82 C130 62, 105 55, 85 68 C75 74, 68 78, 64 82 Z" fill="#0f172a"/>
+                            
+                            <!-- Tangan Kanan Menjelaskan -->
+                            <g class="hand-right">
+                                <path d="M142 158 Q168 145 172 125" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+                                <circle cx="173" cy="120" r="8" fill="#ffedd5"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Papan Materi Visual Dinamis -->
+                <div class="w-full md:w-2/3 p-4 md:p-8 flex flex-col justify-center relative z-10">
+                    <div id="slideContent" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 md:p-7 shadow-xl border-4 border-white/80 min-h-[320px] flex flex-col justify-between animate-pop">
+                        <!-- Konten slide akan dirender secara dinamis oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtitle / Teks Narasi Guru (Closed Captions) -->
+            <div class="bg-slate-900 text-white px-4 py-3 md:px-8 border-t-2 border-slate-700 flex items-center gap-3">
+                <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-md uppercase shrink-0">Narasi</span>
+                <p id="subtitleText" class="text-sm md:text-base font-medium text-amber-50 leading-relaxed">
+                    Selamat datang! Klik tombol "Mulai Video" di bawah untuk memulai pembelajaran.
+                </p>
+            </div>
+
+            <!-- Timeline & Progress Bar -->
+            <div class="bg-slate-100 px-4 pt-3 pb-1">
+                <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+                    <span id="slideIndicator">Bagian 1 dari 10</span>
+                    <span id="slideTopicTitle" class="text-sky-700">Pembukaan</span>
+                </div>
+                <div class="w-full bg-slate-300 h-2.5 rounded-full overflow-hidden cursor-pointer" onclick="seekSlide(event)">
+                    <div id="progressBar" class="bg-gradient-to-r from-amber-400 via-rose-500 to-sky-500 h-full w-1/10 transition-all duration-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Video Control Bar -->
+            <div class="bg-white px-4 py-3 md:px-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSlide()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <span class="hidden sm:inline">Sebelumnya</span>
+                    </button>
+                    
+                    <button id="playPauseBtn" onclick="togglePlay()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-extrabold text-sm md:text-base shadow-lg shadow-rose-500/30 transition transform active:scale-95 flex items-center gap-2">
+                        <i id="playIcon" class="fa-solid fa-play"></i>
+                        <span id="playBtnText">Mulai Video</span>
+                    </button>
+
+                    <button onclick="nextSlide()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+                        <span class="hidden sm:inline">Selanjutnya</span>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
+
+                <!-- Navigasi Cepat Bab / Adegan -->
+                <div class="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full">
+                    <button onclick="goToSlide(0)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 transition">Intro</button>
+                    <button onclick="goToSlide(1)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Tujuan</button>
+                    <button onclick="goToSlide(3)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sila 1</button>
+                    <button onclick="goToSlide(4)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sila 2</button>
+                    <button onclick="goToSlide(5)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sila 3</button>
+                    <button onclick="goToSlide(6)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sila 4</button>
+                    <button onclick="goToSlide(7)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sila 5</button>
+                    <button onclick="goToSlide(8)" class="chapter-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">Kuis</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Perangkat Pembelajaran (CP & TP Kurikulum Nasional) -->
+    <div id="infoModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl border-4 border-sky-300 max-h-[90vh] overflow-y-auto animate-pop">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Modul Perangkat Pembelajaran</h3>
+                        <p class="text-xs text-slate-500">Sesuai Kurikulum Nasional Terbaru (Fase B - Kelas 4 SD)</p>
+                    </div>
+                </div>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700">
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                    <h4 class="font-bold text-amber-800 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye"></i> Capaian Pembelajaran (CP) Elemen Pancasila:
+                    </h4>
+                    <p class="leading-relaxed">
+                        Peserta didik menunjukkan makna sila-sila Pancasila, dan penerapannya dalam kehidupan sehari-hari; mengenal karakter para perumus Pancasila; menunjukkan sikap bangga menjadi anak Indonesia yang memiliki bahasa Indonesia sebagai bahasa persatuan di lingkungan keluarga, sekolah, dan masyarakat.
+                    </p>
+                </div>
+
+                <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                    <h4 class="font-bold text-sky-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Tujuan Pembelajaran (TP):
+                    </h4>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>TP 1:</strong> Peserta didik mampu menjelaskan makna simbol dan bunyi setiap sila dalam Pancasila dengan bahasa yang sederhana.</li>
+                        <li><strong>TP 2:</strong> Peserta didik mampu mengidentifikasi nilai-nilai luhur yang terkandung dalam sila ke-1 hingga sila ke-5.</li>
+                        <li><strong>TP 3:</strong> Peserta didik mampu memberikan contoh nyata penerapan nilai-nilai Pancasila di lingkungan rumah, sekolah, dan masyarakat.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                    <h4 class="font-bold text-emerald-800 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> Petunjuk Penggunaan Media:
+                    </h4>
+                    <p>Klik tombol <strong>Mulai Video</strong> untuk menjalankan presentasi otomatis beserta suara narasi Ibu Guru. Siswa juga dapat mengklik tombol bab di bagian bawah atau menjawab kuis interaktif secara langsung.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 text-right">
+                <button onclick="closeInfoModal()" class="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow transition">
+                    Mengerti & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Materi Pembelajaran Lengkap (10 Adegan Video)
+        const slides = [
+            {
+                title: "Pembukaan",
+                bgGradient: "from-sky-400 via-blue-500 to-indigo-600",
+                narration: "Halo anak-anak hebat kelas 4 di seluruh Indonesia! Apa kabar kalian hari ini? Semoga semuanya sehat dan tetap semangat belajar ya! Bertemu lagi dengan Ibu Guru dalam pelajaran Pendidikan Pancasila. Hari ini kita akan belajar tentang Pancasila dan Nilai-Nilai yang Terkandung di Dalamnya. Yuk, kita simak bersama!",
+                renderHTML: () => `
+                    <div class="text-center space-y-4 my-auto">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider shadow-sm">
+                            ✨ Selamat Datang di Kelas 4 SD ✨
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight">
+                            Pancasila & Nilai-Nilai yang Terkandung di Dalamnya
+                        </h2>
+                        <p class="text-slate-600 text-base md:text-lg max-w-lg mx-auto">
+                            Mari mengenal dasar negara kita dan mengamalkan nilai-nilai kebaikan dalam kehidupan sehari-hari!
+                        </p>
+                        <div class="flex justify-center gap-4 pt-3">
+                            <div class="bg-red-50 border-2 border-red-200 px-4 py-3 rounded-2xl flex items-center gap-2 shadow-sm">
+                                <span class="text-2xl">🇮🇩</span>
+                                <span class="font-bold text-red-700 text-sm">Bangga Indonesia</span>
+                            </div>
+                            <div class="bg-amber-50 border-2 border-amber-200 px-4 py-3 rounded-2xl flex items-center gap-2 shadow-sm">
+                                <span class="text-2xl">⭐</span>
+                                <span class="font-bold text-amber-700 text-sm">Berakhlak Mulia</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Tujuan Pembelajaran",
+                bgGradient: "from-emerald-400 via-teal-500 to-cyan-600",
+                narration: "Sebelum masuk ke materi, anak-anak perlu tahu tujuan belajar kita hari ini. Setelah menyimak video ini, kalian diharapkan mampu: pertama, memahami makna setiap sila Pancasila; kedua, mengenal nilai luhur di dalamnya; dan ketiga, mempraktikkan sikap Pancasila di rumah maupun di sekolah.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-3 border-b-2 border-emerald-100 pb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-md">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-emerald-600 uppercase">Kurikulum Nasional • Fase B</span>
+                                <h2 class="text-2xl font-extrabold text-slate-800">Tujuan Pembelajaran Kita</h2>
+                            </div>
+                        </div>
+                        <div class="grid gap-3">
+                            <div class="bg-emerald-50/80 border-l-4 border-emerald-500 p-3.5 rounded-r-2xl flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0 text-sm">1</span>
+                                <p class="font-semibold text-slate-700">Menjelaskan makna simbol dan bunyi setiap sila dalam Pancasila.</p>
+                            </div>
+                            <div class="bg-teal-50/80 border-l-4 border-teal-500 p-3.5 rounded-r-2xl flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-teal-500 text-white font-bold flex items-center justify-center shrink-0 text-sm">2</span>
+                                <p class="font-semibold text-slate-700">Mengidentifikasi nilai-nilai luhur yang terkandung pada sila ke-1 sampai ke-5.</p>
+                            </div>
+                            <div class="bg-cyan-50/80 border-l-4 border-cyan-500 p-3.5 rounded-r-2xl flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-cyan-500 text-white font-bold flex items-center justify-center shrink-0 text-sm">3</span>
+                                <p class="font-semibold text-slate-700">Memberikan contoh penerapan nilai Pancasila di rumah, sekolah, dan masyarakat.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Mengenal Garuda Pancasila",
+                bgGradient: "from-amber-400 via-orange-500 to-red-500",
+                narration: "Anak-anak, perhatikan perisai Pancasila di layar! Kata Pancasila berasal dari bahasa Sanskerta, yaitu Panca yang berarti lima, dan Sila yang berarti dasar atau prinsip. Jadi, Pancasila adalah lima dasar negara Republik Indonesia yang menjadi pedoman hidup seluruh rakyat Indonesia.",
+                renderHTML: () => `
+                    <div class="flex flex-col md:flex-row items-center gap-6 my-auto">
+                        <!-- Ilustrasi Perisai 5 Simbol Pancasila -->
+                        <div class="w-44 h-48 shrink-0 bg-gradient-to-b from-red-600 to-red-700 rounded-b-full rounded-t-2xl p-3 shadow-xl border-4 border-amber-400 grid grid-cols-2 gap-2 relative">
+                            <!-- Sila 2: Rantai -->
+                            <div class="bg-red-600 rounded-lg flex flex-col items-center justify-center text-amber-300 border border-amber-300/40 p-1">
+                                <i class="fa-solid fa-link text-xl"></i>
+                                <span class="text-[10px] font-bold text-white mt-0.5">Sila 2</span>
+                            </div>
+                            <!-- Sila 3: Pohon Beringin -->
+                            <div class="bg-white rounded-lg flex flex-col items-center justify-center text-emerald-600 p-1">
+                                <i class="fa-solid fa-tree text-xl"></i>
+                                <span class="text-[10px] font-bold text-slate-700 mt-0.5">Sila 3</span>
+                            </div>
+                            <!-- Sila 5: Padi & Kapas -->
+                            <div class="bg-white rounded-lg flex flex-col items-center justify-center text-amber-600 p-1">
+                                <i class="fa-solid fa-wheat-awn text-xl"></i>
+                                <span class="text-[10px] font-bold text-slate-700 mt-0.5">Sila 5</span>
+                            </div>
+                            <!-- Sila 4: Kepala Banteng -->
+                            <div class="bg-red-600 rounded-lg flex flex-col items-center justify-center text-slate-900 border border-amber-300/40 p-1">
+                                <i class="fa-solid fa-shield text-xl text-white"></i>
+                                <span class="text-[10px] font-bold text-white mt-0.5">Sila 4</span>
+                            </div>
+                            <!-- Tengah: Sila 1 Bintang -->
+                            <div class="absolute inset-0 m-auto w-14 h-14 bg-slate-900 rounded-xl border-2 border-amber-400 flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-star text-2xl text-amber-400 glow-gold"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-center md:text-left">
+                            <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-extrabold">Arti Kata Pancasila</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Lima Dasar Negara Indonesia</h2>
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <div class="bg-orange-50 p-3 rounded-2xl border border-orange-200">
+                                    <p class="text-lg font-extrabold text-orange-600">PANCA</p>
+                                    <p class="text-xs font-semibold text-slate-600">Artinya <strong>Lima</strong></p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded-2xl border border-red-200">
+                                    <p class="text-lg font-extrabold text-red-600">SILA</p>
+                                    <p class="text-xs font-semibold text-slate-600">Artinya <strong>Dasar / Prinsip</strong></p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Di dalam perisai Garuda Pancasila terdapat <strong>5 lambang</strong> yang masing-masing mengandung nilai luhur untuk kita teladani.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ke-1: Ketuhanan Yang Maha Esa",
+                bgGradient: "from-amber-400 via-yellow-500 to-orange-500",
+                narration: "Mari kita bahas Sila Pertama: Ketuhanan Yang Maha Esa, yang dilambangkan dengan Bintang Emas. Nilai yang terkandung di dalamnya adalah nilai Ketuhanan dan toleransi beragama. Contoh penerapannya yaitu rajin beribadah sesuai agama masing-masing, berdoa sebelum belajar, dan menghormati teman yang berbeda agama.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-4 bg-slate-900 text-white p-4 rounded-2xl shadow-md">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-800 border-2 border-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-star text-4xl text-amber-400 glow-gold"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Sila Pertama • Lambang Bintang Emas</span>
+                                <h2 class="text-xl md:text-2xl font-extrabold">Ketuhanan Yang Maha Esa</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                                <h3 class="font-extrabold text-amber-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gem"></i> Nilai yang Terkandung:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Percaya dan takwa kepada Tuhan Yang Maha Esa.</li>
+                                    <li><strong>Toleransi</strong> antarumat beragama.</li>
+                                    <li>Tidak memaksakan agama kepada orang lain.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-2xl border border-orange-200">
+                                <h3 class="font-extrabold text-orange-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hands-praying"></i> Contoh Penerapan:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Berdoa sebelum dan sesudah belajar.</li>
+                                    <li>Rajin beribadah tepat waktu.</li>
+                                    <li>Menghormati teman yang sedang beribadah.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ke-2: Kemanusiaan yang Adil dan Beradab",
+                bgGradient: "from-rose-500 via-red-500 to-pink-600",
+                narration: "Selanjutnya Sila Kedua: Kemanusiaan yang Adil dan Beradab, berlambang Rantai Emas. Mata rantai persegi dan lingkaran melambangkan bahwa manusia saling membutuhkan. Nilainya adalah kasih sayang, kepedulian, dan persamaan derajat. Contohnya membantu teman yang jatuh, menjenguk teman sakit, dan berbicara sopan.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-4 bg-gradient-to-r from-red-600 to-rose-600 text-white p-4 rounded-2xl shadow-md">
+                            <div class="w-16 h-16 rounded-2xl bg-white/20 border-2 border-amber-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-link text-3xl text-amber-300"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-amber-200 uppercase tracking-wider">Sila Kedua • Lambang Rantai Emas</span>
+                                <h2 class="text-xl md:text-2xl font-extrabold">Kemanusiaan yang Adil dan Beradab</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200">
+                                <h3 class="font-extrabold text-rose-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-heart"></i> Nilai yang Terkandung:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Mengakui persamaan derajat setiap manusia.</li>
+                                    <li>Saling mencintai dan peduli sesama.</li>
+                                    <li>Menjunjung tinggi sikap sopan santun.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-pink-50 p-4 rounded-2xl border border-pink-200">
+                                <h3 class="font-extrabold text-pink-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-holding-heart"></i> Contoh Penerapan:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Menolong teman yang terjatuh atau kesusahan.</li>
+                                    <li>Berbagi bekal atau alat tulis dengan teman.</li>
+                                    <li>Tidak membeda-bedakan teman di kelas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ke-3: Persatuan Indonesia",
+                bgGradient: "from-emerald-500 via-green-600 to-teal-700",
+                narration: "Berikutnya Sila Ketiga: Persatuan Indonesia, dilambangkan dengan Pohon Beringin yang rindang sebagai tempat berteduh bangsa. Nilainya adalah cinta tanah air, persatuan, dan gotong royong. Contoh penerapannya adalah mengikuti upacara bendera dengan tertib, bangga memakai batik, dan hidup rukun meski berbeda suku.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-4 bg-gradient-to-r from-emerald-600 to-green-700 text-white p-4 rounded-2xl shadow-md">
+                            <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-tree text-4xl text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Sila Ketiga • Lambang Pohon Beringin</span>
+                                <h2 class="text-xl md:text-2xl font-extrabold">Persatuan Indonesia</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                                <h3 class="font-extrabold text-emerald-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-people-group"></i> Nilai yang Terkandung:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Cinta tanah air dan bangsa Indonesia.</li>
+                                    <li>Menjaga persatuan dalam keberagaman (Bhinneka Tunggal Ika).</li>
+                                    <li>Rela berkorban demi kepentingan bersama.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-2xl border border-teal-200">
+                                <h3 class="font-extrabold text-teal-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-flag"></i> Contoh Penerapan:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Mengikuti upacara bendera dengan khidmat.</li>
+                                    <li>Bangga menggunakan produk buatan Indonesia.</li>
+                                    <li>Bekerja sama membersihkan kelas (piket).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ke-4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan...",
+                bgGradient: "from-orange-500 via-red-600 to-rose-700",
+                narration: "Sila Keempat berbunyi: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan Perwakilan, dilambangkan dengan Kepala Banteng karena banteng suka berkumpul. Nilai utamanya adalah musyawarah untuk mufakat. Contoh penerapannya yaitu berdiskusi memilih ketua kelas dan menghargai pendapat teman.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-4 bg-slate-800 text-white p-4 rounded-2xl shadow-md border-l-8 border-red-500">
+                            <div class="w-16 h-16 rounded-2xl bg-red-600 flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-comments text-3xl text-white"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Sila Keempat • Lambang Kepala Banteng</span>
+                                <h2 class="text-base md:text-lg font-extrabold leading-snug">Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="bg-orange-50 p-4 rounded-2xl border border-orange-200">
+                                <h3 class="font-extrabold text-orange-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-scale-balanced"></i> Nilai yang Terkandung:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Mengutamakan <strong>musyawarah</strong> untuk mencapai mufakat.</li>
+                                    <li>Tidak memaksakan kehendak kepada orang lain.</li>
+                                    <li>Menerima hasil keputusan bersama dengan lapang dada.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-2xl border border-red-200">
+                                <h3 class="font-extrabold text-red-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hand-pointer"></i> Contoh Penerapan:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Pemilihan ketua kelas secara musyawarah/voting.</li>
+                                    <li>Berdiskusi dalam kerja kelompok dengan tertib.</li>
+                                    <li>Menghargai usulan teman saat rapat kelas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Sila Ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+                bgGradient: "from-sky-500 via-indigo-500 to-purple-600",
+                narration: "Terakhir, Sila Kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia, dilambangkan dengan Padi dan Kapas yang melambangkan pangan dan sandang sebagai kebutuhan pokok. Nilainya adalah keadilan, kerja keras, dan hemat. Contohnya bersikap adil kepada semua teman, rajin menabung, dan menghargai hasil karya orang lain.",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center gap-4 bg-gradient-to-r from-indigo-600 to-sky-600 text-white p-4 rounded-2xl shadow-md">
+                            <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-wheat-awn text-4xl text-amber-500"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Sila Kelima • Lambang Padi & Kapas</span>
+                                <h2 class="text-xl md:text-2xl font-extrabold">Keadilan Sosial bagi Seluruh Rakyat Indonesia</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200">
+                                <h3 class="font-extrabold text-indigo-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-award"></i> Nilai yang Terkandung:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Bersikap adil terhadap sesama.</li>
+                                    <li>Menjaga keseimbangan antara hak dan kewajiban.</li>
+                                    <li>Suka bekerja keras, hemat, dan tidak boros.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200">
+                                <h3 class="font-extrabold text-sky-800 text-sm mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-piggy-bank"></i> Contoh Penerapan:
+                                </h3>
+                                <ul class="text-sm text-slate-700 space-y-1 list-disc pl-4">
+                                    <li>Membagi tugas piket kelas secara adil dan merata.</li>
+                                    <li>Rajin menabung dan hidup sederhana.</li>
+                                    <li>Memuji dan menghargai gambar atau karya teman.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Kuis Interaktif Kilat",
+                bgGradient: "from-fuchsia-500 via-purple-600 to-indigo-600",
+                narration: "Sekarang waktunya kuis kilat! Coba anak-anak pilih jawaban yang paling tepat pada layar. Di kelas 4, Beni dan teman-temannya berdiskusi menentukan jadwal piket agar semua mendapat giliran yang sama. Sikap tersebut sesuai dengan pengamalan Pancasila sila ke berapa ya?",
+                renderHTML: () => `
+                    <div class="space-y-4 my-auto">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold uppercase">🎯 Kuis Uji Pemahaman</span>
+                            <span class="text-xs font-bold text-slate-400">Klik pilihan jawabanmu!</span>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-2xl border-2 border-purple-200">
+                            <p class="font-bold text-slate-800 text-base md:text-lg">
+                                "Beni dan teman-temannya bermusyawarah menentukan ketua kelas dengan tertib serta menghargai pendapat semua teman."
+                            </p>
+                            <p class="text-sm text-purple-700 font-semibold mt-1">Perilaku tersebut mencerminkan nilai Pancasila sila ke-...</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="quizOptions">
+                            <button onclick="checkQuiz(this, false)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white font-bold text-slate-700 transition text-left flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">A</span>
+                                <span>Sila Ke-1 (Bintang)</span>
+                            </button>
+                            <button onclick="checkQuiz(this, true)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white font-bold text-slate-700 transition text-left flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">B</span>
+                                <span>Sila Ke-4 (Banteng)</span>
+                            </button>
+                            <button onclick="checkQuiz(this, false)" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white font-bold text-slate-700 transition text-left flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">C</span>
+                                <span>Sila Ke-3 (Beringin)</span>
+                            </button>
+                        </div>
+                        <div id="quizFeedback" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+                    </div>
+                `
+            },
+            {
+                title: "Kesimpulan & Penutup",
+                bgGradient: "from-amber-400 via-rose-500 to-sky-500",
+                narration: "Luar biasa! Hari ini kita sudah belajar kelima sila Pancasila beserta nilai-nilai luhurnya: Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, dan Keadilan Sosial. Mari kita amalkan Pancasila setiap hari agar menjadi pelajar Pancasila yang cerdas dan berkarakter. Sampai jumpa di pembelajaran berikutnya!",
+                renderHTML: () => `
+                    <div class="text-center space-y-4 my-auto">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 text-white flex items-center justify-center text-3xl shadow-lg">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Hebat! Kamu Menyelesaikan Materi!</h2>
+                        <p class="text-slate-600 text-sm md:text-base max-w-lg mx-auto">
+                            Ingat selalu 5 nilai utama Pancasila: <strong>Religius, Peduli Sesama, Cinta Tanah Air, Suka Bermusyawarah, dan Bersikap Adil.</strong>
+                        </p>
+                        <div class="pt-2 flex flex-wrap justify-center gap-3">
+                            <button onclick="goToSlide(0)" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> Tonton Ulang dari Awal
+                            </button>
+                            <button onclick="openInfoModal()" class="px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines"></i> Lihat CP & TP
+                            </button>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // State Aplikasi
+        let currentSlide = 0;
+        let isPlaying = false;
+        let voiceEnabled = true;
+        let slideTimer = null;
+        const synth = window.speechSynthesis;
+
+        // Inisialisasi Tampilan Awal
+        function renderSlide(index) {
+            currentSlide = index;
+            const slide = slides[index];
+            
+            // Update Background Stage
+            const stage = document.getElementById('videoStage');
+            stage.className = `relative w-full min-h-[480px] md:min-h-[520px] transition-colors duration-700 bg-gradient-to-br ${slide.bgGradient} flex flex-col md:flex-row overflow-hidden`;
+            
+            // Render Konten Kartu Materi dengan animasi ulang
+            const contentContainer = document.getElementById('slideContent');
+            contentContainer.classList.remove('animate-pop');
+            void contentContainer.offsetWidth; // trigger reflow
+            contentContainer.innerHTML = slide.renderHTML();
+            contentContainer.classList.add('animate-pop');
+
+            // Update Subtitle & Indikator
+            document.getElementById('subtitleText').textContent = slide.narration;
+            document.getElementById('slideIndicator').textContent = `Bagian ${index + 1} dari ${slides.length}`;
+            document.getElementById('slideTopicTitle').textContent = slide.title;
+            
+            // Update Progress Bar
+            const progressPercent = ((index + 1) / slides.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Jika sedang mode Putar (Play), jalankan narasi suara
+            if (isPlaying) {
+                speakNarration(slide.narration);
+            }
+        }
+
+        // Fungsi Text-to-Speech Bahasa Indonesia
+        function speakNarration(text) {
+            clearTimeout(slideTimer);
+            if (synth) {
+                synth.cancel();
+            }
+
+            const avatar = document.getElementById('teacherAvatar');
+            
+            if (voiceEnabled && 'speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.98; // Kecepatan bicara ramah anak SD
+                utterance.pitch = 1.12; // Nada suara ibu guru yang ramah
+
+                // Pilih suara bahasa Indonesia jika tersedia di browser
+                const voices = synth.getVoices();
+                const idVoice = voices.find(v => v.lang.includes('id'));
+                if (idVoice) utterance.voice = idVoice;
+
+                utterance.onstart = () => {
+                    avatar.classList.add('teacher-talking');
+                };
+
+                utterance.onend = () => {
+                    avatar.classList.remove('teacher-talking');
+                    if (isPlaying && currentSlide < slides.length - 1) {
+                        slideTimer = setTimeout(() => {
+                            nextSlide();
+                        }, 1500);
+                    } else if (currentSlide === slides.length - 1) {
+                        stopVideo();
+                    }
+                };
+
+                utterance.onerror = () => {
+                    avatar.classList.remove('teacher-talking');
+                    fallbackAutoAdvance();
+                };
+
+                synth.speak(utterance);
+            } else {
+                // Jika suara dimatikan, tetap gerakkan animasi guru selama beberapa detik lalu lanjut slide
+                avatar.classList.add('teacher-talking');
+                fallbackAutoAdvance();
+            }
+        }
+
+        function fallbackAutoAdvance() {
+            const avatar = document.getElementById('teacherAvatar');
+            const readingTime = Math.max(6000, slides[currentSlide].narration.length * 65);
+            slideTimer = setTimeout(() => {
+                avatar.classList.remove('teacher-talking');
+                if (isPlaying && currentSlide < slides.length - 1) {
+                    nextSlide();
+                } else {
+                    stopVideo();
+                }
+            }, readingTime);
+        }
+
+        // Kontrol Play / Pause
+        function togglePlay() {
+            if (isPlaying) {
+                pauseVideo();
+            } else {
+                startVideo();
+            }
+        }
+
+        function startVideo() {
+            isPlaying = true;
+            document.getElementById('playIcon').className = 'fa-solid fa-pause';
+            document.getElementById('playBtnText').textContent = 'Jeda Video';
+            speakNarration(slides[currentSlide].narration);
+        }
+
+        function pauseVideo() {
+            isPlaying = false;
+            clearTimeout(slideTimer);
+            if (synth) synth.cancel();
+            document.getElementById('teacherAvatar').classList.remove('teacher-talking');
+            document.getElementById('playIcon').className = 'fa-solid fa-play';
+            document.getElementById('playBtnText').textContent = 'Lanjutkan';
+        }
+
+        function stopVideo() {
+            isPlaying = false;
+            clearTimeout(slideTimer);
+            document.getElementById('teacherAvatar').classList.remove('teacher-talking');
+            document.getElementById('playIcon').className = 'fa-solid fa-play';
+            document.getElementById('playBtnText').textContent = 'Mulai Video';
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                renderSlide(currentSlide + 1);
+            } else {
+                stopVideo();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                renderSlide(currentSlide - 1);
+            }
+        }
+
+        function goToSlide(index) {
+            renderSlide(index);
+        }
+
+        function seekSlide(event) {
+            const bar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = bar.offsetWidth;
+            const targetIndex = Math.min(slides.length - 1, Math.floor((clickX / width) * slides.length));
+            goToSlide(targetIndex);
+        }
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const icon = document.getElementById('voiceIcon');
+            const text = document.getElementById('voiceText');
+            const btn = document.getElementById('toggleVoiceBtn');
+
+            if (voiceEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                text.textContent = 'Suara Guru: AKTIF';
+                btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition shadow-sm border border-emerald-300';
+                if (isPlaying) speakNarration(slides[currentSlide].narration);
+            } else {
+                if (synth) synth.cancel();
+                icon.className = 'fa-solid fa-volume-xmark';
+                text.textContent = 'Suara Guru: BISU';
+                btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold bg-slate-200 text-slate-600 hover:bg-slate-300 transition shadow-sm border border-slate-300';
+            }
+        }
+
+        // Interaksi Kuis
+        function checkQuiz(btn, isCorrect) {
+            const feedback = document.getElementById('quizFeedback');
+            const buttons = document.querySelectorAll('#quizOptions button');
+            
+            buttons.forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            });
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedback.innerHTML = '🎉 Benar sekali! Bermusyawarah dan menghargai pendapat teman merupakan pengamalan Sila Ke-4 Pancasila.';
+                if (voiceEnabled && synth) {
+                    synth.cancel();
+                    const u = new SpeechSynthesisUtterance("Hebat! Jawabanmu benar sekali. Bermusyawarah adalah pengamalan sila keempat Pancasila.");
+                    u.lang = 'id-ID';
+                    synth.speak(u);
+                }
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                feedback.classList.add('bg-rose-100', 'text-rose-800');
+                feedback.innerHTML = '💡 Kurang tepat, coba lagi ya! Kata kuncinya adalah "bermusyawarah dan menghargai pendapat".';
+            }
+        }
+
+        // Modal Perangkat Pembelajaran
+        function openInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInfoModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Load awal
+        window.onload = () => {
+            renderSlide(0);
+            if (synth) synth.getVoices();
+        };
+    </script>
+</body>
+</html>
